@@ -1,1 +1,8 @@
-
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}TYRISBON Ses{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><nav class="nav"><a class="brand" href="/">TYRISBON <span>SES</span></a><div>
+{% if session.get('user_id') %}<a href="/panel">Yönetim paneli</a><form class="inline" method="post" action="/cikis"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="navbtn">Çıkış</button></form>
+{% else %}<a href="/giris">Giriş</a><a class="navcta" href="/kayit-ol">Hesap oluştur</a>{% endif %}</div></nav>
+<main class="wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>TYRISBON SES · Özel ses kayıt ve gönderme platformu · <a href="/gizlilik">Gizlilik</a></footer>{% if request.endpoint == 'send_audio' %}<script src="{{ url_for('static', filename='recorder.js') }}"></script>{% endif %}</body></html>

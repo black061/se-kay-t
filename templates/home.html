@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">ÖZEL SES PAYLAŞIMI</div><h1>Sesini kaydet.<br><em>Güvenle gönder.</em></h1><p>Bağlantını oluştur, paylaş ve sana gönderilen ses kayıtlarını tek bir özel panelden yönet.</p>
+<div class="actions">{% if user %}<a class="btn" href="/panel">Yönetim paneline git</a>{% else %}<a class="btn" href="/kayit-ol">Ücretsiz hesap oluştur</a><a class="btn secondary" href="/giris">Giriş yap</a>{% endif %}</div></section>
+<section class="feature-grid"><article><b>01</b><h3>Kişisel bağlantı</h3><p>Her kayıt isteği için ayrı, tahmin edilmesi zor bağlantı üret.</p></article><article><b>02</b><h3>Kolay kayıt</h3><p>Bağlantıyı alan kişi uygulama indirmeden tarayıcıdan sesini göndersin.</p></article><article><b>03</b><h3>Gizli gelen kutusu</h3><p>Kayıtları yalnızca bağlantının sahibi kendi hesabında görebilsin.</p></article></section>
+{% endblock %}
